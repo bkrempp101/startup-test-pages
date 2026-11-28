@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SpecialistMD — Getting help from a specialist MD, instant.</title>
+<meta name="description" content="No 3-month wait for an appointment that lasts 10 minutes. Upload your records, tell us what&#x27;s going on, and get a specialist MD&#x27;s eyes on your case — start">
+<link rel="canonical" href="https://bkrempp101.github.io/startup-test-pages/us/01-specialistmd.html">
+<meta name="theme-color" content="#0B1533">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23B8A05E'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SpecialistMD — Getting help from a specialist MD, instant.">
+<meta property="og:description" content="No 3-month wait for an appointment that lasts 10 minutes. Upload your records, tell us what&#x27;s going on, and get a specialist MD&#x27;s eyes on your case — start">
+<meta property="og:url" content="https://bkrempp101.github.io/startup-test-pages/us/01-specialistmd.html">
+<meta property="og:image" content="https://bkrempp101.github.io/startup-test-pages/us/og/01-specialistmd.png">
+<meta name="twitter:image" content="https://bkrempp101.github.io/startup-test-pages/us/og/01-specialistmd.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SpecialistMD — Getting help from a specialist MD, instant.">
+<meta name="twitter:description" content="No 3-month wait for an appointment that lasts 10 minutes. Upload your records, tell us what&#x27;s going on, and get a specialist MD&#x27;s eyes on your case — start">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -74,10 +87,11 @@
   <div class="kicker">WAITLIST · EARLY ACCESS</div>
   <h1>SpecialistMD — Getting help from a specialist MD, instant.</h1>
   <p class="sub">No 3-month wait for an appointment that lasts 10 minutes. Upload your records, tell us what&#x27;s going on, and get a specialist MD&#x27;s eyes on your case — starting with the complex, hard-to-diagnose cases other doctors give up on.</p>
+  <p class="sub" style="font-size:13px;color:#8FA3C8;">How it works: 1 · Join the waitlist &nbsp; 2 · We invite early users in order &nbsp; 3 · You shape the product before launch</p>
   <form id="wl">
     <label>Which price fits you?</label>
     <div class="tiers">
-      <label class="tier"><input type="radio" name="tier" value="$29 / month (Coordinator)" checked><span>$29 / month (Coordinator)</span></label><label class="tier"><input type="radio" name="tier" value="$79 / month (Specialist Review)"><span>$79 / month (Specialist Review)</span></label><label class="tier"><input type="radio" name="tier" value="$149 / month (Full Care Team)"><span>$149 / month (Full Care Team)</span></label>
+      <label class="tier"><input type="radio" name="tier" value="$29 / month (Coordinator)"><span>$29 / month (Coordinator)</span></label><label class="tier"><input type="radio" name="tier" value="$79 / month (Specialist Review)" checked><span>$79 / month (Specialist Review)</span><br><span style="color:#B8A05E;font-size:11px;">MOST POPULAR</span></label><label class="tier"><input type="radio" name="tier" value="$149 / month (Full Care Team)"><span>$149 / month (Full Care Team)</span></label>
     </div>
     <label>Your Email</label>
     <input id="em" type="email" required placeholder="name@email.com">
@@ -114,12 +128,14 @@ document.getElementById("wl").addEventListener("submit", function(ev) {
   const tier = (document.querySelector('input[name="tier"]:checked') || {}).value || "";
   const email = document.getElementById("em").value.trim();
   if (!email) return;
-  saveSignup({ idea: IDEA_ID, tier: tier, email: email, ts: new Date().toISOString() });
+  const _q = new URLSearchParams(location.search);
+  saveSignup({ idea: IDEA_ID, tier: tier, email: email, ts: new Date().toISOString(), utm_source: _q.get("utm_source") || "", utm_medium: _q.get("utm_medium") || "", utm_campaign: _q.get("utm_campaign") || "", utm_content: _q.get("utm_content") || "", ref: document.referrer || "" });
+  this.querySelector("button").disabled = true; document.getElementById("em").readOnly = true;
   document.getElementById("ok").style.display = "block";
 });
 if (new URLSearchParams(location.search).get("export") === "1") {
   const all = JSON.parse(localStorage.getItem("waitlist-signups") || "[]");
-  const csv = "idea,tier,email,ts\n" + all.map(s => [s.idea, s.tier, s.email, s.ts].join(",")).join("\n");
+  const csv = "idea,tier,email,ts,utm_source,utm_medium,utm_campaign,utm_content,ref\n" + all.map(s => [s.idea, s.tier, s.email, s.ts, s.utm_source||"", s.utm_medium||"", s.utm_campaign||"", s.utm_content||"", s.ref||""].join(",")).join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
   a.download = "waitlist-signups.csv"; a.textContent = "Download signups CSV (" + all.length + ")";
