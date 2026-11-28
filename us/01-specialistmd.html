@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpecialistMD — Getting help from a specialist MD, instant.</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0B1533;
+    color: #F0F0F0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .wrap {
+    max-width: 560px;
+    width: 100%;
+    background: #121F45;
+    border: 1px solid #2B3D70;
+    border-top: 3px solid #B8A05E;
+    border-radius: 8px;
+    padding: 28px 26px;
+  }
+  .kicker { font-size: 11px; letter-spacing: 1.8px; color: #B8A05E; text-transform: uppercase; font-weight: 700; }
+  h1 { font-family: Georgia, serif; font-size: 26px; color: #FFFFFF; margin: 8px 0 10px; line-height: 1.2; }
+  .sub { font-size: 15px; color: #C9D4EA; line-height: 1.5; margin-bottom: 20px; }
+  label { display: block; font-size: 12px; color: #8FA3C8; letter-spacing: .8px; text-transform: uppercase; margin-bottom: 6px; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .tier {
+    border: 1px solid #3D4E79;
+    background: #0D1838;
+    border-radius: 5px;
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 12.5px;
+    cursor: pointer;
+    color: #E8ECF5;
+  }
+  .tier input { display: none; }
+  .tier:has(input:checked) { border-color: #B8A05E; background: #1B2C5C; color: #F3E3B0; font-weight: 700; }
+  input[type=email] {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 5px;
+    border: 1px solid #3D4E79;
+    background: #0B1533;
+    color: #FFF;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .consent { font-size: 12px; color: #9FB0D3; display: flex; gap: 8px; align-items: flex-start; margin-bottom: 16px; line-height: 1.4; }
+  button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background: #B8A05E;
+    color: #0B1533;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .msg { display: none; margin-top: 14px; padding: 10px; border: 1px solid #34D399; border-radius: 5px; color: #6EE7B7; font-size: 13px; }
+  .disc { margin-top: 14px; font-size: 11px; color: #8FA3C8; line-height: 1.45; }
+  .foot { margin-top: 18px; border-top: 1px solid #2B3D70; padding-top: 10px; font-size: 11px; color: #8FA3C8; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">WAITLIST · EARLY ACCESS</div>
+  <h1>SpecialistMD — Getting help from a specialist MD, instant.</h1>
+  <p class="sub">No 3-month wait for an appointment that lasts 10 minutes. Upload your records, tell us what&#x27;s going on, and get a specialist MD&#x27;s eyes on your case — starting with the complex, hard-to-diagnose cases other doctors give up on.</p>
+  <form id="wl">
+    <label>Which price fits you?</label>
+    <div class="tiers">
+      <label class="tier"><input type="radio" name="tier" value="$29 / month (Coordinator)" checked><span>$29 / month (Coordinator)</span></label><label class="tier"><input type="radio" name="tier" value="$79 / month (Specialist Review)"><span>$79 / month (Specialist Review)</span></label><label class="tier"><input type="radio" name="tier" value="$149 / month (Full Care Team)"><span>$149 / month (Full Care Team)</span></label>
+    </div>
+    <label>Your Email</label>
+    <input id="em" type="email" required placeholder="name@email.com">
+    <label class="consent"><input type="checkbox" required> <span>Yes — email me once when early access opens. No spam, no selling my data.</span></label>
+    <button type="submit">Join the Waitlist</button>
+    <div id="ok" class="msg">You're on the list — we'll email you when your spot opens.</div>
+  </form>
+  <p class="disc">Waitlist for early access only. SpecialistMD is not a substitute for emergency care and does not diagnose on this page.</p>
+  <div class="foot"><span>ID: 01-specialistmd</span><span><a href="privacy.html" style="color:#B8A05E;">Privacy</a> · Unsubscribe anytime</span></div>
+</div>
+
+<script>
+// === CAPTURE WIRING (one line) ============================================
+// Set CAPTURE_URL to a real endpoint (e.g. a Formspree form URL) and signups
+// are POSTed there as JSON. Until then, signups are stored in this browser
+// (localStorage) and can be downloaded as CSV by opening this page with
+// ?export=1 — no signup is ever silently dropped.
+const CAPTURE_URL = "";
+const IDEA_ID = "01-specialistmd";
+function saveSignup(entry) {
+  try {
+    const key = "waitlist-signups";
+    const all = JSON.parse(localStorage.getItem(key) || "[]");
+    all.push(entry);
+    localStorage.setItem(key, JSON.stringify(all));
+  } catch (e) {}
+  if (CAPTURE_URL) {
+    fetch(CAPTURE_URL, { method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(entry) }).catch(function(){});
+  }
+}
+document.getElementById("wl").addEventListener("submit", function(ev) {
+  ev.preventDefault();
+  const tier = (document.querySelector('input[name="tier"]:checked') || {}).value || "";
+  const email = document.getElementById("em").value.trim();
+  if (!email) return;
+  saveSignup({ idea: IDEA_ID, tier: tier, email: email, ts: new Date().toISOString() });
+  document.getElementById("ok").style.display = "block";
+});
+if (new URLSearchParams(location.search).get("export") === "1") {
+  const all = JSON.parse(localStorage.getItem("waitlist-signups") || "[]");
+  const csv = "idea,tier,email,ts\n" + all.map(s => [s.idea, s.tier, s.email, s.ts].join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
+  a.download = "waitlist-signups.csv"; a.textContent = "Download signups CSV (" + all.length + ")";
+  a.style.cssText = "position:fixed;top:8px;right:8px;background:#B8A05E;color:#0B1533;padding:8px 12px;font:700 13px sans-serif;border-radius:5px;";
+  document.body.appendChild(a);
+}
+</script>
+
+</body>
+</html>

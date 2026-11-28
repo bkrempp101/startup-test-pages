@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PraxisAbo — Eigene Vorsorge-Abos für Ihre Praxis — ganz ohne Versicherung.</title><style>body{margin:0;font-family:Georgia,serif;background:#0B1533;color:#F0F0F0;}.wrap{max-width:760px;margin:0 auto;padding:48px 20px;}.kicker{color:#B8A05E;letter-spacing:2px;text-transform:uppercase;font-size:12px;}h1{font-size:36px;line-height:1.15;margin:10px 0;}.gold{color:#B8A05E;}.promise{font-size:18px;line-height:1.6;}ul{line-height:1.8;font-size:16px;}.divider{border-top:1px solid #B8A05E;margin:28px 0;}.tiers{display:flex;gap:12px;flex-wrap:wrap;}.tier{flex:1;min-width:180px;background:#101E42;border:1px solid #2B3D70;border-radius:10px;padding:16px;cursor:pointer;}.tier.selected{border-color:#B8A05E;}.tier h3{margin:4px 0;color:#B8A05E;}.price{font-size:22px;}label{font-size:14px;}input{width:100%;padding:10px;margin:8px 0 16px 0;border-radius:6px;border:1px solid #2B3D70;background:#0B1533;color:#F0F0F0;}button{background:#B8A05E;color:#0B1533;border:none;padding:12px 20px;border-radius:6px;font-size:16px;cursor:pointer;}.note{font-size:12px;opacity:.75;margin-top:18px;}.success{display:none;color:#B8A05E;font-size:18px;margin-top:16px;}</style></head>
+<body><div class="wrap">
+<div class="kicker">Für Zahnarztpraxen in Deutschland</div>
+<h1>Eigene Vorsorge-Abos für Ihre Praxis — ganz ohne Versicherung.</h1>
+<p class="promise">Bieten Sie Ihren Patienten ein eigenes Prophylaxe-Abo an: PZR, Kontrollen und Bleaching als monatlicher Beitrag — von Ihrer Praxis, unter Ihrer Marke, per SEPA abgerechnet.</p>
+<div class="divider"></div>
+<ul>
+<li>Abo-Pläne selbst bauen: Leistungen, Preise, Laufzeiten</li>
+<li>Patienten online einschreiben — Einzug per SEPA-Lastschrift</li>
+<li>Einlösungen und Restguthaben automatisch im Blick</li>
+</ul>
+<div class="divider"></div>
+<h2 class="gold">Wählen Sie Ihr Paket</h2>
+<div class="tiers">
+<div class="tier" data-tier="Start" onclick="pickTier(this.dataset.tier)"><h3>Start</h3><div class="price">€79/Monat</div><div>1 Abo-Plan · Bis 100 Mitglieder · SEPA-Einzug</div></div>
+<div class="tier" data-tier="Praxis" onclick="pickTier(this.dataset.tier)"><h3>Praxis</h3><div class="price">€149/Monat</div><div>3 Abo-Pläne · Bis 500 Mitglieder · Erinnerungen automatisch</div></div>
+<div class="tier" data-tier="Praxis Plus" onclick="pickTier(this.dataset.tier)"><h3>Praxis Plus</h3><div class="price">€249/Monat</div><div>Unbegrenzte Pläne &amp; Mitglieder · DATEV-Export · Mehrere Standorte</div></div>
+</div>
+<div class="divider"></div>
+<h2 class="gold">Auf die Warteliste</h2>
+<form id="form" onsubmit="submitForm(event)">
+<input type="hidden" id="tierField" value="">
+<label>E-Mail-Adresse</label>
+<input id="email" type="email" required placeholder="name@firma.de">
+<button type="submit">Eintragen</button>
+</form>
+<div class="success" id="ok">Danke! Sie sind auf der Warteliste.</div>
+<p class="note"><a href="privacy.html" style="color:#B8A05E;">Datenschutz</a> · PraxisAbo ist ein Arbeitstitel. Nur Warteliste — noch kein Verkaufsstart. Kein Spam, Abmeldung jederzeit möglich.</p>
+</div>
+<script>const IDEA_ID = "02-praxisabo";</script>
+<script>
+const CAPTURE_URL = "";  // one-line setup: real form endpoint goes here
+let chosenTier = null;
+function pickTier(name){ chosenTier = name;
+  document.querySelectorAll('.tier').forEach(t=>t.classList.toggle('selected', t.dataset.tier===name));
+  document.getElementById('tierField').value = name; }
+function saveSignup(rec){ try{ const k='waitlist-signups'; const a=JSON.parse(localStorage.getItem(k)||'[]');
+  a.push(rec); localStorage.setItem(k, JSON.stringify(a)); }catch(e){}
+  if(CAPTURE_URL){ fetch(CAPTURE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).catch(()=>{}); } }
+function submitForm(e){ e.preventDefault();
+  saveSignup({idea: IDEA_ID, tier: document.getElementById('tierField').value, email: document.getElementById('email').value, ts: new Date().toISOString()});
+  document.getElementById('form').style.display='none'; document.getElementById('ok').style.display='block'; }
+if(new URLSearchParams(location.search).get('export')==='1'){ const a=JSON.parse(localStorage.getItem('waitlist-signups')||'[]');
+  const csv='idea,tier,email,ts\n'+a.map(r=>[r.idea,r.tier,r.email,r.ts].join(',')).join('\n');
+  const l=document.createElement('a'); l.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv); l.download='signups.csv'; l.click(); }
+</script>
+</body></html>
