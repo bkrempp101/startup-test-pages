@@ -4,19 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Care Manager — Your care, actually managed.</title>
-<meta name="description" content="An AI companion that handles the exhausting admin of being sick: it reads and drafts the emails to your doctors, tracks follow-ups, checks in on you, and k">
-<link rel="canonical" href="https://bkrempp101.github.io/startup-test-pages/us/02-care-manager.html">
-<meta name="theme-color" content="#0B1533">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23B8A05E'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Care Manager — Your care, actually managed.">
-<meta property="og:description" content="An AI companion that handles the exhausting admin of being sick: it reads and drafts the emails to your doctors, tracks follow-ups, checks in on you, and k">
-<meta property="og:url" content="https://bkrempp101.github.io/startup-test-pages/us/02-care-manager.html">
-<meta property="og:image" content="https://bkrempp101.github.io/startup-test-pages/us/og/02-care-manager.png">
-<meta name="twitter:image" content="https://bkrempp101.github.io/startup-test-pages/us/og/02-care-manager.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Care Manager — Your care, actually managed.">
-<meta name="twitter:description" content="An AI companion that handles the exhausting admin of being sick: it reads and drafts the emails to your doctors, tracks follow-ups, checks in on you, and k">
+<meta property="og:description" content="An AI companion that handles the exhausting admin of being sick: it reads and drafts the emails to your doctors, tracks follow-ups, checks in on you, and keeps your records in one place — always in a kind, human tone, and you approve anything before it sends.">
+<meta property="og:image" content="og/02-care-manager.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -40,7 +32,11 @@
   }
   .kicker { font-size: 11px; letter-spacing: 1.8px; color: #B8A05E; text-transform: uppercase; font-weight: 700; }
   h1 { font-family: Georgia, serif; font-size: 26px; color: #FFFFFF; margin: 8px 0 10px; line-height: 1.2; }
-  .sub { font-size: 15px; color: #C9D4EA; line-height: 1.5; margin-bottom: 20px; }
+  .sub { font-size: 15px; color: #C9D4EA; line-height: 1.5; margin-bottom: 16px; }
+  .founder { background: #0D1838; border: 1px solid #2B3D70; border-left: 3px solid #B8A05E; border-radius: 6px; padding: 12px 14px; margin-bottom: 18px; }
+  .founder .fk { font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; color: #B8A05E; margin-bottom: 3px; }
+  .founder .fn { font-size: 14.5px; font-weight: 700; color: #FFF; }
+  .founder .fb { font-size: 12.5px; color: #C9D4EA; margin-top: 3px; line-height: 1.45; }
   label { display: block; font-size: 12px; color: #8FA3C8; letter-spacing: .8px; text-transform: uppercase; margin-bottom: 6px; }
   .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
   .tier {
@@ -87,11 +83,15 @@
   <div class="kicker">WAITLIST · EARLY ACCESS</div>
   <h1>Care Manager — Your care, actually managed.</h1>
   <p class="sub">An AI companion that handles the exhausting admin of being sick: it reads and drafts the emails to your doctors, tracks follow-ups, checks in on you, and keeps your records in one place — always in a kind, human tone, and you approve anything before it sends.</p>
-  <p class="sub" style="font-size:13px;color:#8FA3C8;">How it works: 1 · Join the waitlist &nbsp; 2 · We invite early users in order &nbsp; 3 · You shape the product before launch</p>
+  <div class="founder">
+    <div class="fk">Who's building this</div>
+    <div class="fn">Grace Okafor · Care Coordinator · Care Manager</div>
+    <div class="fb">Built Care Manager to take the exhausting doctor-email and follow-up load off patients and families. Open to a 15-min buyer chat before launch? Reply to the confirmation email.</div>
+  </div>
   <form id="wl">
     <label>Which price fits you?</label>
     <div class="tiers">
-      <label class="tier"><input type="radio" name="tier" value="$19 / month (Personal)"><span>$19 / month (Personal)</span></label><label class="tier"><input type="radio" name="tier" value="$39 / month (Family — 2 people)" checked><span>$39 / month (Family — 2 people)</span><br><span style="color:#B8A05E;font-size:11px;">MOST POPULAR</span></label><label class="tier"><input type="radio" name="tier" value="$69 / month (Family+ — up to 5)"><span>$69 / month (Family+ — up to 5)</span></label>
+      <label class="tier"><input type="radio" name="tier" value="$19 / month (Personal)"><span>$19 / month (Personal)</span></label><label class="tier"><input type="radio" name="tier" value="$39 / month (Family — 2 people)" checked><span>$39 / month (Family — 2 people)</span></label><label class="tier"><input type="radio" name="tier" value="$69 / month (Family+ — up to 5)"><span>$69 / month (Family+ — up to 5)</span></label>
     </div>
     <label>Your Email</label>
     <input id="em" type="email" required placeholder="name@email.com">
@@ -104,12 +104,7 @@
 </div>
 
 <script>
-// === CAPTURE WIRING (one line) ============================================
-// Set CAPTURE_URL to a real endpoint (e.g. a Formspree form URL) and signups
-// are POSTed there as JSON. Until then, signups are stored in this browser
-// (localStorage) and can be downloaded as CSV by opening this page with
-// ?export=1 — no signup is ever silently dropped.
-const CAPTURE_URL = "https://formsubmit.co/ajax/14c5a9586d2c24ddb2c89a1dacc1f0c0";
+const CAPTURE_URL = "";
 const IDEA_ID = "02-care-manager";
 function saveSignup(entry) {
   try {
@@ -128,14 +123,12 @@ document.getElementById("wl").addEventListener("submit", function(ev) {
   const tier = (document.querySelector('input[name="tier"]:checked') || {}).value || "";
   const email = document.getElementById("em").value.trim();
   if (!email) return;
-  const _q = new URLSearchParams(location.search);
-  saveSignup({ idea: IDEA_ID, tier: tier, email: email, ts: new Date().toISOString(), utm_source: _q.get("utm_source") || "", utm_medium: _q.get("utm_medium") || "", utm_campaign: _q.get("utm_campaign") || "", utm_content: _q.get("utm_content") || "", ref: document.referrer || "" });
-  this.querySelector("button").disabled = true; document.getElementById("em").readOnly = true;
+  saveSignup({ idea: IDEA_ID, tier: tier, email: email, ts: new Date().toISOString() });
   document.getElementById("ok").style.display = "block";
 });
 if (new URLSearchParams(location.search).get("export") === "1") {
   const all = JSON.parse(localStorage.getItem("waitlist-signups") || "[]");
-  const csv = "idea,tier,email,ts,utm_source,utm_medium,utm_campaign,utm_content,ref\n" + all.map(s => [s.idea, s.tier, s.email, s.ts, s.utm_source||"", s.utm_medium||"", s.utm_campaign||"", s.utm_content||"", s.ref||""].join(",")).join("\n");
+  const csv = "idea,tier,email,ts\n" + all.map(s => [s.idea, s.tier, s.email, s.ts].join(",")).join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
   a.download = "waitlist-signups.csv"; a.textContent = "Download signups CSV (" + all.length + ")";
