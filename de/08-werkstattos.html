@@ -75,4 +75,5 @@ if(new URLSearchParams(location.search).get('export')==='1'){ const a=JSON.parse
   const csv='idea,tier,email,ts,utm_source,utm_medium,utm_campaign,utm_content,ref\n'+a.map(r=>[r.idea,r.tier,r.email,r.ts,r.utm_source||'',r.utm_medium||'',r.utm_campaign||'',r.utm_content||'',r.ref||''].join(',')).join('\n');
   const l=document.createElement('a'); l.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv); l.download='signups.csv'; l.click(); }
 </script>
+<script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
