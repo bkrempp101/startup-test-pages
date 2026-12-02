@@ -1,0 +1,4 @@
+# Note: crawlers read robots.txt only at the host root. This copy is ready for a future custom domain.
+User-agent: *
+Allow: /
+Sitemap: https://bkrempp101.github.io/startup-test-pages/sitemap.xml
