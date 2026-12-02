@@ -92,10 +92,10 @@ footer .row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px}
 <p>Please confirm you'd like to get emails about our product. We won't write to you unless you confirm.</p>
 <form id="cf" data-errmail="Please enter a valid email address." data-errnet="That didn't work. Please try again later."><label for="email">Email address</label><input id="email" type="email" autocomplete="email"><p class="err" id="err"></p><button class="btn" type="submit">Yes, confirm</button></form>
 <div class="ok" id="ok"><strong>Thanks, you're confirmed.</strong> We'll be in touch at launch. Reply to any email to unsubscribe.</div>
-<p class="small"><a href="/startup-test-pages/us/privacy-waitlist.html">Privacy</a> · <a href="/startup-test-pages/us/legal.html">Legal</a></p><script>
+<script>
 (function(){var q=new URLSearchParams(location.search);var e=document.getElementById('email');e.value=q.get('e')||'';
 document.getElementById('cf').addEventListener('submit',function(ev){ev.preventDefault();var err=document.getElementById('err');err.textContent='';
 var email=e.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent=document.getElementById('cf').dataset.errmail;return;}
 var rec={_subject:'Warteliste '+(q.get('b')||'?')+' BESTÄTIGT (Double-Opt-in)',_template:'table',idea:q.get('b')||'',status:'double-opt-in-confirmed',email:email,ts:new Date().toISOString(),page:location.pathname};
 fetch("https://formsubmit.co/ajax/14c5a9586d2c24ddb2c89a1dacc1f0c0",{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json();}).then(function(j){if(j&&(j.success===true||j.success==='true')){document.getElementById('cf').style.display='none';document.getElementById('ok').style.display='block';}else{err.textContent=document.getElementById('cf').dataset.errnet;}}).catch(function(){err.textContent=document.getElementById('cf').dataset.errnet;});});})();
-</script></main><script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
+</script></main><footer><div class="wrap"><div class="row"><a href="/startup-test-pages/us/legal.html">Legal</a><a href="/startup-test-pages/us/privacy-waitlist.html">Privacy</a></div></div></footer><script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>

@@ -51,10 +51,10 @@
 <input type="hidden" id="tierField" value="Praxis">
 <label>E-Mail-Adresse</label>
 <input id="email" type="email" required placeholder="name@firma.de" style="font-size:16px;">
-<label class="consent"><input type="checkbox" required> <span>Ja, ich möchte per E-Mail Informationen zum Start dieses Produkts erhalten. Ich bekomme zuerst eine Bestätigungs-E-Mail und werde erst nach Bestätigung eingetragen (Double-Opt-in). Widerruf jederzeit per Antwort auf jede E-Mail.</span></label>
+<label class="consent"><input type="checkbox" required> <span>Ja, ich möchte per E-Mail Informationen zum Start dieses Produkts erhalten. Ich bekomme zuerst eine Bestätigungs-E-Mail und werde erst nach Bestätigung eingetragen (Double-Opt-in). Widerruf jederzeit per Antwort auf jede E-Mail. Zur Übermittlung an uns wird FormSubmit (formsubmit.co) genutzt; FormSubmit veröffentlicht derzeit keine DPF-Teilnahme und keine Standardvertragsklauseln, daher kann eine Übermittlung in die USA oder ein anderes Drittland mit den in der Datenschutzerklärung genannten Risiken stattfinden. Details: <a href="datenschutz.html">Datenschutz</a>.</span></label>
 <button type="submit">Auf die Warteliste</button>
 </form>
-<div class="success" id="ok">Danke! Sie sind auf der Warteliste.</div>
+<div class="success" id="ok">Danke! Bitte bestätigen Sie als Nächstes die E-Mail, die wir Ihnen schicken. Erst danach schreiben wir Ihnen.</div>
 <p class="note"><a href="datenschutz.html" style="color:#B8A05E;">Datenschutz</a> · <a href="impressum.html" style="color:#B8A05E;">Impressum</a> · CoachWerk ist ein Arbeitstitel. Nur Warteliste — noch kein Verkaufsstart. Kein Spam, Abmeldung jederzeit möglich.</p>
 </div>
 <script>const IDEA_ID = "07-coachwerk";</script>
@@ -68,7 +68,7 @@ function saveSignup(rec){ try{ const k='waitlist-signups'; const a=JSON.parse(lo
   a.push(rec); localStorage.setItem(k, JSON.stringify(a)); }catch(e){}
   if(CAPTURE_URL){ fetch(CAPTURE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).catch(()=>{}); } }
 function submitForm(e){ e.preventDefault();
-  const _q=new URLSearchParams(location.search); saveSignup({idea: IDEA_ID, tier: document.getElementById('tierField').value, email: document.getElementById('email').value, ts: new Date().toISOString(), utm_source:_q.get('utm_source')||'', utm_medium:_q.get('utm_medium')||'', utm_campaign:_q.get('utm_campaign')||'', utm_content:_q.get('utm_content')||'', ref: document.referrer||''});
+  const _q=new URLSearchParams(location.search); saveSignup({idea: IDEA_ID, status:'pending-double-opt-in', consent:'DOI-Einwilligung Warteliste parked v2026-12-02', tier: document.getElementById('tierField').value, email: document.getElementById('email').value, ts: new Date().toISOString(), utm_source:_q.get('utm_source')||'', utm_medium:_q.get('utm_medium')||'', utm_campaign:_q.get('utm_campaign')||'', utm_content:_q.get('utm_content')||'', ref: document.referrer||''});
   document.getElementById('form').style.display='none'; document.getElementById('ok').style.display='block'; }
 if(new URLSearchParams(location.search).get('export')==='1'){ const a=JSON.parse(localStorage.getItem('waitlist-signups')||'[]');
   const csv='idea,tier,email,ts,utm_source,utm_medium,utm_campaign,utm_content,ref\n'+a.map(r=>[r.idea,r.tier,r.email,r.ts,r.utm_source||'',r.utm_medium||'',r.utm_campaign||'',r.utm_content||'',r.ref||''].join(',')).join('\n');

@@ -91,12 +91,52 @@ footer .row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px}
 <body><main class="wrap" style="padding-top:36px"><h1>Impressum</h1>
 <h2>Angaben gemäß § 5 DDG</h2>
 <p>Ben Krempp<br>451 Marquesa Circle<br>St. Johns, FL 32259<br>USA</p>
+<p>Anbieter ist eine natürliche Person mit Niederlassung in den Vereinigten Staaten. Ein deutsches Handels-, Vereins- oder ähnliches Register und eine deutsche Umsatzsteuer-Identifikationsnummer bzw. Wirtschafts-Identifikationsnummer bestehen nicht. Eine Tätigkeit, die einer behördlichen Zulassung oder einer Kammerzugehörigkeit bedarf, wird über diese Seiten nicht erbracht.</p>
 <h2>Kontakt</h2>
 <p>E-Mail: ksystemnotifications@gmail.com</p>
+<p>Neben der E-Mail-Adresse steht das <a href="#kontakt">Kontaktformular</a> als weiterer Weg für eine schnelle elektronische Kontaktaufnahme und unmittelbare Kommunikation zur Verfügung.</p>
+
+<h2 id="kontakt">Kontaktformular</h2>
+<p>Sie können uns über das folgende Formular erreichen. Das Formular ist der weitere unmittelbare elektronische Kommunikationsweg neben der E-Mail-Adresse (gemäß § 5 Abs. 1 Nr. 2 DDG).</p>
+<form id="cfKontakt" class="formbox" novalidate>
+<div class="hp" aria-hidden="true"><label>Leave empty<input type="text" id="kontaktHp" tabindex="-1" autocomplete="off"></label></div>
+<label for="kontaktName">Name (optional)</label>
+<input id="kontaktName" type="text" autocomplete="name">
+<label for="kontaktEmail">E-Mail-Adresse</label>
+<input id="kontaktEmail" type="email" autocomplete="email">
+<label for="kontaktMsg">Nachricht</label>
+<textarea id="kontaktMsg" rows="6"></textarea>
+<label class="consent"><input type="checkbox" id="kontaktConsent"> <span>Ich bin damit einverstanden, dass meine Angaben zur Beantwortung der Anfrage verarbeitet und dazu über den Dienst FormSubmit (formsubmit.co) an uns übermittelt werden. FormSubmit veröffentlicht derzeit keine Teilnahme am EU-US Data Privacy Framework und keine Standardvertragsklauseln; es kann eine Übermittlung in die USA oder ein anderes Drittland ohne mit der EU vergleichbares Datenschutzniveau stattfinden, mit dem Risiko eines Zugriffs durch Behörden. Details: <a href="/startup-test-pages/de/datenschutz.html">Datenschutz</a>.</span></label>
+<p class="err" id="kontaktErr" role="alert"></p>
+<button class="btn" type="submit" id="kontaktBtn">Nachricht senden</button>
+</form>
+<div class="ok" id="kontaktOk" role="status"><strong>Danke, Ihre Nachricht ist unterwegs.</strong> Wir antworten an die angegebene E-Mail-Adresse. Wenn etwas nicht ankommt, schreiben Sie uns bitte direkt an ksystemnotifications@gmail.com.</div>
+<script>
+(function(){
+var CAPTURE_URL="https://formsubmit.co/ajax/14c5a9586d2c24ddb2c89a1dacc1f0c0";
+document.getElementById('cfKontakt').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var err=document.getElementById('kontaktErr'); err.textContent='';
+  var email=document.getElementById('kontaktEmail').value.trim();
+  var msg=document.getElementById('kontaktMsg').value.trim();
+  var name=document.getElementById('kontaktName').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Bitte eine gültige E-Mail-Adresse eingeben.';return;}
+  if(!msg){err.textContent='Bitte eine Nachricht eingeben.';return;}
+  if(!document.getElementById('kontaktConsent').checked){err.textContent='Bitte die Hinweise zur Datenübermittlung bestätigen.';return;}
+  if(document.getElementById('kontaktHp').value){return;}
+  var rec={_subject:'Kontaktformular Impressum',_replyto:email,_template:'table',idea:'contact',status:'contact-form',name:name,email:email,message:msg,page:location.pathname,ts:new Date().toISOString()};
+  var btn=document.getElementById('kontaktBtn'); btn.disabled=true;
+  fetch(CAPTURE_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(rec)})
+   .then(function(r){return r.json().catch(function(){return {};});})
+   .then(function(j){ if(j && (j.success===true||j.success==='true')){document.getElementById('cfKontakt').style.display='none';document.getElementById('kontaktOk').style.display='block';} else { btn.disabled=false; err.textContent='Das hat nicht geklappt. Bitte später erneut versuchen oder direkt eine E-Mail schreiben.'; }})
+   .catch(function(){ btn.disabled=false; err.textContent='Das hat nicht geklappt. Bitte später erneut versuchen oder direkt eine E-Mail schreiben.'; });
+});
+})();
+</script>
 <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
 <p>Ben Krempp, Anschrift wie oben.</p>
 <h2>Hinweis zu den Produkten</h2>
-<p>Werkbank ist ein kleines Startup-Studio. Alle hier vorgestellten Produkte (z. B. WerkstattOS, PrepPilot, InboxChef, BelegBote, AbrechnungsLotse) sind Arbeitstitel und befinden sich in Entwicklung. Die Seiten sind Wartelisten und kein Verkaufsangebot.</p>
+<p>Werkbank ist ein kleines Startup-Studio. Alle hier vorgestellten Produkte (z. B. WerkstattOS, PrepPilot, InboxChef, BelegBote, AbrechnungsLotse) sind Arbeitstitel und befinden sich in Entwicklung. Die Seiten sind Wartelisten und kostenlose Test-Tools, kein Verkaufsangebot. Ein Kauf ist auf diesen Seiten nicht möglich. Soweit Testpreise genannt werden, sind das unverbindliche Planungsangaben (Testpreise, kein Kauf möglich).</p>
 <h2>Verbraucherstreitbeilegung</h2>
 <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
-<p><a href="/startup-test-pages/de/datenschutz.html">Datenschutzerklärung</a> · <a href="/startup-test-pages/us/legal.html">English legal notice and terms of use</a></p></main><script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
+<p class="small">Stand: 2. Dezember 2026</p></main><footer><div class="wrap"><div class="row"><a href="/startup-test-pages/de/impressum.html">Impressum</a><a href="/startup-test-pages/de/datenschutz.html">Datenschutz</a></div></div></footer><script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
