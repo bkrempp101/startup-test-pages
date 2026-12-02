@@ -64,7 +64,7 @@ label{font-size:15px;display:block}
 input,select,textarea{width:100%;padding:11px 12px;margin:6px 0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px;font-family:inherit}
 input[type=checkbox]{width:auto;margin:4px 0 0}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);line-height:1.45;margin-bottom:14px}
-.err{color:#FF8A80;font-size:14px;min-height:1em}
+.err{color:var(--text);font-size:15px;min-height:0}.err:not(:empty){display:block;background:var(--panel);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;margin:0 0 14px}
 .ok{display:none;font-size:17px}
 .ok strong{color:var(--accent)}
 .hp{position:absolute;left:-5000px;height:1px;width:1px;overflow:hidden}
@@ -331,11 +331,12 @@ $('kvaWl').addEventListener('submit',function(e){
   if($('kvaHp').value){return;}
   var q=new URLSearchParams(location.search);
   var rec={_subject:'Warteliste '+IDEA+' (Bestätigung noch offen)',_replyto:email,_template:'table',idea:IDEA,status:'pending-double-opt-in',tier:$('kvaTier').value,email:email,consent:CONSENT,page:location.pathname,ts:new Date().toISOString(),utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',ref:document.referrer||''};
-  var btn=$('kvaWlBtn'); btn.disabled=true;
-  fetch(CAPTURE_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(rec)})
+  var btn=$('kvaWlBtn'); var label=btn.textContent; btn.disabled=true; btn.textContent='Wird gesendet …';
+  /* referrerPolicy "origin": FormSubmit rejects requests without a Referer; only our own origin (no path, no query) is sent. */
+  fetch(CAPTURE_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(rec),referrerPolicy:'origin',credentials:'omit'})
    .then(function(r){return r.json().catch(function(){return {};});})
-   .then(function(j){ if(j && (j.success===true||j.success==='true')){$('kvaWl').style.display='none';$('kvaOk').style.display='block'; gc('signup-'+IDEA);} else { btn.disabled=false; err.textContent='Das hat nicht geklappt. Bitte später noch einmal versuchen.'; } })
-   .catch(function(){ btn.disabled=false; err.textContent='Das hat nicht geklappt. Bitte später noch einmal versuchen.'; });
+   .then(function(j){ if(j && (j.success===true||j.success==='true')){$('kvaWl').style.display='none';$('kvaOk').style.display='block'; gc('signup-'+IDEA);} else { btn.disabled=false; btn.textContent=label; err.textContent='Das Senden hat leider nicht geklappt. Bitte versuchen Sie es in einigen Minuten noch einmal oder schreiben Sie uns direkt per E-Mail an ksystemnotifications@gmail.com.'; } })
+   .catch(function(){ btn.disabled=false; btn.textContent=label; err.textContent='Das Senden hat leider nicht geklappt. Bitte versuchen Sie es in einigen Minuten noch einmal oder schreiben Sie uns direkt per E-Mail an ksystemnotifications@gmail.com.'; });
 });
 })();
 </script>

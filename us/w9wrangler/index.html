@@ -62,7 +62,7 @@ label{font-size:15px;display:block}
 input,select,textarea{width:100%;padding:11px 12px;margin:6px 0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px;font-family:inherit}
 input[type=checkbox]{width:auto;margin:4px 0 0}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);line-height:1.45;margin-bottom:14px}
-.err{color:#FF8A80;font-size:14px;min-height:1em}
+.err{color:var(--text);font-size:15px;min-height:0}.err:not(:empty){display:block;background:var(--panel);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;margin:0 0 14px}
 .ok{display:none;font-size:17px}
 .ok strong{color:var(--accent)}
 .hp{position:absolute;left:-5000px;height:1px;width:1px;overflow:hidden}
@@ -129,7 +129,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px}
 var CAPTURE_URL="https://formsubmit.co/ajax/14c5a9586d2c24ddb2c89a1dacc1f0c0";
 var IDEA="w9wrangler";
 var CONSENT="Double opt-in consent waitlist w9wrangler v2026-12-02";
-var MSG={mail:"Please enter a valid email address.",consent:"Please tick the box so we're allowed to email you.",net:"That didn't work. Please try again later."};
+var MSG={mail:"Please enter a valid email address.",consent:"Please tick the box so we're allowed to email you.",net:"Sending did not work. Please try again in a few minutes or email us directly at ksystemnotifications@gmail.com.",wait:"Sending\u2026"};
 window.pickTier=function(name){document.querySelectorAll('.tier').forEach(function(t){t.classList.toggle('selected',t.dataset.tier===name);t.setAttribute('aria-pressed',t.dataset.tier===name?'true':'false');});document.getElementById('tierField').value=name;};
 document.getElementById('wl').addEventListener('submit',function(e){
   e.preventDefault();
@@ -140,11 +140,12 @@ document.getElementById('wl').addEventListener('submit',function(e){
   if(document.getElementById('hpField').value){return;}
   var q=new URLSearchParams(location.search);
   var rec={_subject:'Warteliste '+IDEA+' (Bestätigung noch offen)',_replyto:email,_template:'table',idea:IDEA,status:'pending-double-opt-in',tier:document.getElementById('tierField').value,offer:document.getElementById('offerField').value,email:email,consent:CONSENT,page:location.pathname,ts:new Date().toISOString(),utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',ref:document.referrer||''};
-  var btn=document.getElementById('wlBtn'); btn.disabled=true;
-  fetch(CAPTURE_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(rec)})
+  var btn=document.getElementById('wlBtn'); var label=btn.textContent; btn.disabled=true; btn.textContent=MSG.wait;
+  /* referrerPolicy "origin": FormSubmit rejects requests without a Referer; only our own origin (no path, no query) is sent. */
+  fetch(CAPTURE_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(rec),referrerPolicy:'origin',credentials:'omit'})
    .then(function(r){return r.json().catch(function(){return {};});})
-   .then(function(j){ if(j && (j.success===true||j.success==='true')){document.getElementById('wl').style.display='none';document.getElementById('ok').style.display='block'; if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'signup-'+IDEA,title:'signup',event:true});} } else { btn.disabled=false; err.textContent=MSG.net; } })
-   .catch(function(){ btn.disabled=false; err.textContent=MSG.net; });
+   .then(function(j){ if(j && (j.success===true||j.success==='true')){document.getElementById('wl').style.display='none';document.getElementById('ok').style.display='block'; if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'signup-'+IDEA,title:'signup',event:true});} } else { btn.disabled=false; btn.textContent=label; err.textContent=MSG.net; } })
+   .catch(function(){ btn.disabled=false; btn.textContent=label; err.textContent=MSG.net; });
 });
 })();
 </script>
