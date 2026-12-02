@@ -49,6 +49,10 @@ ul.ticks li:before{content:"";position:absolute;left:4px;top:9px;width:12px;heig
 .tier.selected{border-color:var(--accent)}
 .tier h3{margin:2px 0;color:var(--accent)}
 .tier .price{font-size:22px;font-weight:800}
+.tier .price small{font-size:13px;font-weight:600;color:var(--muted)}
+.fbadge{display:inline-block;margin:2px 0 4px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}
+.foffer{border-left:4px solid var(--accent);background:var(--panel);border-radius:10px;padding:12px 16px;margin:12px 0}
+.foffer strong{color:var(--accent)}
 .small{font-size:13px;color:var(--muted)}
 .who{border-left:4px solid var(--accent)}
 .faq details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
@@ -124,6 +128,8 @@ Acme Studio</div>
 <h2 style="margin-top:0">Join the waitlist</h2>
 <form id="wl" novalidate>
 <input type="hidden" id="tierField" value="">
+<input type="hidden" id="offerField" name="offer" value="founder50">
+<p class="small" id="offerNote" style="">Joining the waitlist reserves your spot for the founding price (50% off for life for the first 100 customers), non-binding.</p>
 <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" id="hpField" tabindex="-1" autocomplete="off"></label></div>
 <label for="email">Email address</label>
 <input id="email" type="email" autocomplete="email" placeholder="you@yourfirm.com">
@@ -148,7 +154,7 @@ document.getElementById('wl').addEventListener('submit',function(e){
   if(!document.getElementById('consent').checked){err.textContent=MSG.consent;return;}
   if(document.getElementById('hpField').value){return;}
   var q=new URLSearchParams(location.search);
-  var rec={_subject:'Warteliste '+IDEA+' (Bestätigung noch offen)',_replyto:email,_template:'table',idea:IDEA,status:'pending-double-opt-in',tier:document.getElementById('tierField').value,email:email,consent:CONSENT,page:location.pathname,ts:new Date().toISOString(),utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',ref:document.referrer||''};
+  var rec={_subject:'Warteliste '+IDEA+' (Bestätigung noch offen)',_replyto:email,_template:'table',idea:IDEA,status:'pending-double-opt-in',tier:document.getElementById('tierField').value,offer:document.getElementById('offerField').value,email:email,consent:CONSENT,page:location.pathname,ts:new Date().toISOString(),utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',ref:document.referrer||''};
   var btn=document.getElementById('wlBtn'); btn.disabled=true;
   fetch(CAPTURE_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(rec)})
    .then(function(r){return r.json().catch(function(){return {};});})

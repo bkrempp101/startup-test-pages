@@ -49,6 +49,10 @@ ul.ticks li:before{content:"";position:absolute;left:4px;top:9px;width:12px;heig
 .tier.selected{border-color:var(--accent)}
 .tier h3{margin:2px 0;color:var(--accent)}
 .tier .price{font-size:22px;font-weight:800}
+.tier .price small{font-size:13px;font-weight:600;color:var(--muted)}
+.fbadge{display:inline-block;margin:2px 0 4px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}
+.foffer{border-left:4px solid var(--accent);background:var(--panel);border-radius:10px;padding:12px 16px;margin:12px 0}
+.foffer strong{color:var(--accent)}
 .small{font-size:13px;color:var(--muted)}
 .who{border-left:4px solid var(--accent)}
 .faq details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
@@ -131,7 +135,9 @@ Alex</div>
 <div class="formbox" id="warteliste">
 <h2 style="margin-top:0">Join the waitlist</h2>
 <form id="wl" novalidate>
-<input type="hidden" id="tierField" value=""><style>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.chip{background:var(--bg);color:var(--text);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.chip.selected{border-color:var(--accent);color:var(--accent);font-weight:700}</style><div class="small" style="margin-top:4px">Which tier are you joining the waitlist for?</div><div class="chips" role="group"><button type="button" class="chip" data-tier="tier2-mail" aria-pressed="false" onclick="pickTier(this.dataset.tier)">Tier 2 · Mail ($19/mo test price)</button><button type="button" class="chip" data-tier="tier3-desktop" aria-pressed="false" onclick="pickTier(this.dataset.tier)">Tier 3 · Desktop ($49/mo test price)</button></div><p class="small" id="tierNote">Pick a tier above.</p>
+<input type="hidden" id="tierField" value="">
+<input type="hidden" id="offerField" name="offer" value=""><style>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.chip{background:var(--bg);color:var(--text);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.chip.selected{border-color:var(--accent);color:var(--accent);font-weight:700}</style><div class="small" style="margin-top:4px">Which tier are you joining the waitlist for?</div><div class="chips" role="group"><button type="button" class="chip" data-tier="tier2-mail" aria-pressed="false" onclick="pickTier(this.dataset.tier)">Tier 2 · Mail ($9.50/mo founding price, $19 regular)</button><button type="button" class="chip" data-tier="tier3-desktop" aria-pressed="false" onclick="pickTier(this.dataset.tier)">Tier 3 · Desktop ($24.50/mo founding price, $49 regular)</button></div><p class="small" id="tierNote">Pick a tier above.</p>
+<p class="small" id="offerNote" style="display:none">Joining the waitlist reserves your spot for the founding price (50% off for life for the first 100 customers), non-binding.</p>
 <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" id="hpField" tabindex="-1" autocomplete="off"></label></div>
 <label for="email">Email address</label>
 <input id="email" type="email" autocomplete="email" placeholder="you@company.com">
@@ -147,9 +153,9 @@ var CAPTURE_URL="https://formsubmit.co/ajax/14c5a9586d2c24ddb2c89a1dacc1f0c0";
 var IDEA="inboxchef-en";
 var CONSENT="Double opt-in consent waitlist inboxchef-en v2026-12-02";
 var MSG={mail:"Please enter a valid email address.",consent:"Please tick the box so we're allowed to email you.",net:"That didn't work. Please try again later."};
-var TIERS={"tier2-mail": {"event": "signup-inboxchef-tier2", "label": "You're joining the waitlist for Tier 2 · Mail. Test price $19/mo. Nothing is charged."}, "tier3-desktop": {"event": "signup-inboxchef-tier3", "label": "You're joining the waitlist for Tier 3 · Desktop. Test price $49/mo. Nothing is charged."}};
+var TIERS={"tier2-mail": {"event": "signup-inboxchef-tier2", "label": "You're joining the waitlist for Tier 2 · Mail. Regular test price $19/mo; founding price $9.50/mo (50% off for life for the first 100 customers). Nothing is charged."}, "tier3-desktop": {"event": "signup-inboxchef-tier3", "label": "You're joining the waitlist for Tier 3 · Desktop. Regular test price $49/mo; founding price $24.50/mo (50% off for life for the first 100 customers). Nothing is charged."}};
 var LANG="en";
-window.pickTier=function(name){document.querySelectorAll('[data-tier]').forEach(function(t){t.classList.toggle('selected',t.dataset.tier===name);t.setAttribute('aria-pressed',t.dataset.tier===name?'true':'false');});document.getElementById('tierField').value=name;var n=document.getElementById('tierNote');if(n&&TIERS[name]){n.textContent=TIERS[name].label;}};
+window.pickTier=function(name){document.querySelectorAll('[data-tier]').forEach(function(t){t.classList.toggle('selected',t.dataset.tier===name);t.setAttribute('aria-pressed',t.dataset.tier===name?'true':'false');});document.getElementById('tierField').value=name;var n=document.getElementById('tierNote');if(n&&TIERS[name]){n.textContent=TIERS[name].label;}var of=document.getElementById('offerField');if(of){of.value=TIERS[name]?'founder50':'';}var on=document.getElementById('offerNote');if(on){on.style.display=TIERS[name]?'block':'none';}};
 document.getElementById('wl').addEventListener('submit',function(e){
   e.preventDefault();
   var err=document.getElementById('err'); err.textContent='';
@@ -158,7 +164,7 @@ document.getElementById('wl').addEventListener('submit',function(e){
   if(!document.getElementById('consent').checked){err.textContent=MSG.consent;return;}
   if(document.getElementById('hpField').value){return;}
   var q=new URLSearchParams(location.search);
-  var rec={_subject:'Warteliste '+IDEA+(document.getElementById('tierField').value?' ['+document.getElementById('tierField').value+']':'')+' (Bestätigung noch offen)',_replyto:email,_template:'table',idea:IDEA,status:'pending-double-opt-in',tier:document.getElementById('tierField').value,email:email,consent:CONSENT,page:location.pathname,ts:new Date().toISOString(),utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',ref:document.referrer||''};
+  var rec={_subject:'Warteliste '+IDEA+(document.getElementById('tierField').value?' ['+document.getElementById('tierField').value+']':'')+' (Bestätigung noch offen)',_replyto:email,_template:'table',idea:IDEA,status:'pending-double-opt-in',tier:document.getElementById('tierField').value,offer:document.getElementById('offerField').value,email:email,consent:CONSENT,page:location.pathname,ts:new Date().toISOString(),utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',ref:document.referrer||''};
   var btn=document.getElementById('wlBtn'); btn.disabled=true;
   fetch(CAPTURE_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(rec)})
    .then(function(r){return r.json().catch(function(){return {};});})
