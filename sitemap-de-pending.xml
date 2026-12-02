@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Holds German URLs only while pages are noindex (legal.json impressum_ready is false). After the Impressum is filled and the site is rebuilt, these URLs move into sitemap.xml. Submit sitemap.xml to Search Console and Bing; do not submit this pending file. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bkrempp101.github.io/startup-test-pages/de/08-werkstattos.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://bkrempp101.github.io/startup-test-pages/de/werkstattos/kostenvoranschlag-generator.html</loc><lastmod>2026-12-02</lastmod></url>
