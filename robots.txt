@@ -1,7 +1,7 @@
-# GitHub Pages honors robots.txt only at the host root (https://bkrempp101.github.io/robots.txt).
+# GitHub Pages honors robots.txt only at the host root (https://werkbank-tools.github.io/robots.txt).
 # This project is served at /startup-test-pages/, so crawlers will not read THIS file until a custom
-# domain is attached, or a user-site repo (bkrempp101.github.io) publishes a root robots.txt that
+# domain is attached, or a user-site repo (werkbank-tools.github.io) publishes a root robots.txt that
 # points at the sitemap below. Until then, submit sitemap.xml directly in Google Search Console and Bing.
 User-agent: *
 Allow: /
-Sitemap: https://bkrempp101.github.io/startup-test-pages/sitemap.xml
+Sitemap: https://werkbank-tools.github.io/startup-test-pages/sitemap.xml
