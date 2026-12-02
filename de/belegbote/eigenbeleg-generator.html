@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eigenbeleg-Generator: kostenlos als PDF erstellen | BelegBote</title>
+<meta name="description" content="Eigenbeleg (Ersatzbeleg) in einer Minute: alle Pflichtangaben, als PDF speichern und unterschreiben. Plus Monats-Check für fehlende Belege. Ohne Anmeldung.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://bkrempp101.github.io/startup-test-pages/de/belegbote/eigenbeleg-generator.html">
+<meta name="theme-color" content="#0B1C1E">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Eigenbeleg-Generator: kostenlos als PDF erstellen | BelegBote"><meta property="og:description" content="Eigenbeleg (Ersatzbeleg) in einer Minute: alle Pflichtangaben, als PDF speichern und unterschreiben. Plus Monats-Check für fehlende Belege. Ohne Anmeldung."><meta property="og:url" content="https://bkrempp101.github.io/startup-test-pages/de/belegbote/eigenbeleg-generator.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><path d='M7 3h18v26l-3-2-3 2-3-2-3 2-3-2-3 2z' fill='%233FD0B6'/><rect x='11' y='9' width='10' height='3' fill='%23FFB37A'/><rect x='11' y='15' width='10' height='3' fill='%23FFB37A'/></svg>">
+<style>
+:root{--bg:#0B1C1E;--panel:#11292C;--line:#24474B;--accent:#3FD0B6;--accent2:#FFB37A;--text:#EAF4F3;--muted:#9FBFBC;--ink:#08201C}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Source Sans 3','Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6}
+a{color:var(--accent)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800;font-size:20px;letter-spacing:.2px}
+.brand svg{width:30px;height:30px;flex-shrink:0}
+.studio{font-size:12px;color:var(--muted)}
+nav.top{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+nav.top a{color:var(--muted);text-decoration:none}
+nav.top a:hover{color:var(--accent)}
+.hero{padding:44px 0 18px}
+.kicker{color:var(--accent);letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:12px 0 14px}
+h2{font-size:25px;line-height:1.25;margin:40px 0 12px}
+h3{font-size:19px;margin:24px 0 8px}
+.promise{font-size:19px;color:var(--text);opacity:.92}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px}
+.btn{display:inline-block;background:var(--accent);color:var(--ink);padding:13px 20px;border-radius:10px;font-weight:800;text-decoration:none;border:none;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:20px 0}
+.demo-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card .l{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--accent)}
+.card .v{font-size:21px;font-weight:800;margin:4px 0}
+.card .s{font-size:14px;color:var(--muted)}
+ul.ticks{list-style:none;padding:0}
+ul.ticks li{padding-left:28px;position:relative;margin:8px 0}
+ul.ticks li:before{content:"";position:absolute;left:4px;top:9px;width:12px;height:12px;border-radius:3px;background:var(--accent)}
+.tiers{display:flex;flex-wrap:wrap;gap:12px}
+.tier{flex:1;min-width:200px;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;text-align:left;color:var(--text);font-family:inherit;font-size:15px}
+.tier.selected{border-color:var(--accent)}
+.tier h3{margin:2px 0;color:var(--accent)}
+.tier .price{font-size:22px;font-weight:800}
+.small{font-size:13px;color:var(--muted)}
+.who{border-left:4px solid var(--accent)}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:700}
+.formbox{background:var(--panel);border:2px solid var(--accent);border-radius:14px;padding:22px;margin:28px 0}
+label{font-size:15px;display:block}
+input,select,textarea{width:100%;padding:11px 12px;margin:6px 0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px;font-family:inherit}
+input[type=checkbox]{width:auto;margin:4px 0 0}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);line-height:1.45;margin-bottom:14px}
+.err{color:#FF8A80;font-size:14px;min-height:1em}
+.ok{display:none;font-size:17px}
+.ok strong{color:var(--accent)}
+.hp{position:absolute;left:-5000px;height:1px;width:1px;overflow:hidden}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.links a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;text-decoration:none;color:var(--text)}
+.links a span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.crumbs{font-size:13px;color:var(--muted);margin-top:22px}
+.crumbs a{color:var(--muted)}
+article p,article li{max-width:72ch}
+.note{background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:12px 16px;font-size:14.5px;color:var(--muted)}
+table.t{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.8px}
+.tpl{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 40px;font-size:13.5px;color:var(--muted)}
+footer a{color:var(--muted)}
+footer .row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px}
+@media print{
+  html,body{background:none!important;color:#000!important}
+  header.top,footer,.noprint,.btns,.formbox,nav,.crumbs{display:none!important}
+  .printarea{display:block!important;color:#000}
+  .printarea *{color:#000!important;border-color:#999!important;background:none!important}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Eigenbeleg-Generator: kostenlos als PDF erstellen | BelegBote", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://bkrempp101.github.io/startup-test-pages/de/belegbote/eigenbeleg-generator.html", "inLanguage": "de", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Werkbank", "description": "Kleines Startup-Studio / small startup studio"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist der Eigenbeleg vom Finanzamt anerkannt?", "acceptedAnswer": {"@type": "Answer", "text": "Ein vollständiger, plausibler Eigenbeleg wird in Ausnahmefällen üblicherweise akzeptiert. Eine Garantie gibt es nicht; das Finanzamt kann weitere Nachweise verlangen."}}, {"@type": "Question", "name": "Werden meine Angaben gespeichert?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Nur Ihr Name bzw. Firmenname wird lokal im Browser gemerkt."}}]}</script>
+</head>
+<body><header class="top"><div class="wrap">
+<a class="brand" href="/startup-test-pages/de/belegbote/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h18v26l-3-2-3 2-3-2-3 2-3-2-3 2z" fill="#3FD0B6"/><rect x="11" y="9" width="10" height="3" fill="#FFB37A"/><rect x="11" y="15" width="10" height="3" fill="#FFB37A"/></svg><span>BelegBote<br><span class="studio">Ein Test von Werkbank</span></span></a>
+<nav class="top"><a href="/startup-test-pages/de/belegbote/eigenbeleg-generator.html">Eigenbeleg-Generator</a><a href="/startup-test-pages/de/belegbote/index.html#ratgeber">Ratgeber</a><a href="/startup-test-pages/de/belegbote/index.html#warteliste">Warteliste</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero noprint">
+<div class="kicker">Kostenloses Buchhaltungs-Tool</div>
+<h1>Eigenbeleg in einer Minute</h1>
+<p class="promise">Angaben eintragen, als PDF speichern oder drucken, unterschreiben, fertig. Der Generator fragt alle Angaben ab, die ein Eigenbeleg braucht.</p>
+<p class="small">Alles bleibt in Ihrem Browser: Das Tool speichert nichts auf einem Server und sendet keine Eingaben an uns.</p>
+</section>
+
+<div class="panel noprint" id="eb">
+<h2 style="margin-top:0">Angaben zur Ausgabe</h2>
+<div class="grid3">
+<label>Ihr Name / Firma<input id="e_me" placeholder="Muster GmbH"></label>
+<label>Datum der Ausgabe<input id="e_date" type="date"></label>
+<label>Betrag brutto (€)<input id="e_amt" inputmode="decimal" placeholder="z. B. 24,90"></label>
+<label>Zahlungsempfänger<input id="e_to" placeholder="Name, ggf. Anschrift"></label>
+<label>Zahlungsart<select id="e_pay"><option>Bar</option><option>Karte</option><option>Überweisung</option><option>PayPal</option><option>Sonstige</option></select></label>
+<label>Grund für den Eigenbeleg<select id="e_why"><option>Originalbeleg verloren</option><option>Kein Beleg erhältlich (z. B. Parkautomat, Trinkgeld)</option><option>Beleg unleserlich</option></select></label>
+</div>
+<label>Was wurde gekauft / wofür? (Anlass, betrieblicher Zweck)<textarea id="e_what" rows="2" placeholder="z. B. Parkgebühr beim Kundentermin Firma X"></textarea></label>
+<div class="btns"><button type="button" class="btn" id="printBtn">Eigenbeleg drucken / als PDF</button><button type="button" class="btn ghost" id="resetBtn">Neu anfangen</button></div>
+<p class="err" id="warn"></p>
+</div>
+<div class="panel"><div class="demo-bar noprint"><span>Vorschau</span><span>Unterschreiben nicht vergessen</span></div><div class="printarea" id="doc"></div></div>
+<div class="panel noprint"><h2 style="margin-top:0">Monats-Check: Fehlen noch Belege?</h2>
+<p class="small">Haken Sie ab, was für den Monat erledigt ist. Nichts wird gespeichert.</p>
+<div id="chk"></div><p><strong id="chkOut"></strong></p></div>
+
+<div class="panel noprint"><p style="margin-top:0">Gefällt Ihnen das Tool? BelegBote soll das später automatisch erledigen. </p><a class="btn" href="/startup-test-pages/de/belegbote/index.html#warteliste">Auf die Warteliste</a></div>
+<div class="note noprint">Hinweis: Hilfsmittel ohne Gewähr, keine Steuerberatung. Eigenbelege sind eine Ausnahme und berechtigen in der Regel nicht zum Vorsteuerabzug.</div>
+<div class="noprint"><h2>Häufige Fragen</h2><div class="faq"><details><summary>Ist der Eigenbeleg vom Finanzamt anerkannt?</summary><p>Ein vollständiger, plausibler Eigenbeleg wird in Ausnahmefällen üblicherweise akzeptiert. Eine Garantie gibt es nicht; das Finanzamt kann weitere Nachweise verlangen.</p></details><details><summary>Werden meine Angaben gespeichert?</summary><p>Nein. Nur Ihr Name bzw. Firmenname wird lokal im Browser gemerkt.</p></details></div>
+<h2>Passende Ratgeber</h2><div class="links"><a href="/startup-test-pages/de/belegbote/eigenbeleg-vorlage.html">Eigenbeleg erstellen: Vorlage, Pflichtangaben und Grenzen<span>Wann ein Eigenbeleg (Ersatzbeleg) reicht, welche Angaben hinein müssen und warum er meist keinen Vorsteuerabzug bringt. Mit kostenlosem Eigenbeleg-Generator.</span></a><a href="/startup-test-pages/de/belegbote/beleg-verloren-was-tun.html">Beleg verloren? In 5 Schritten zum Ersatz<span>Rechnung oder Quittung verloren? So bekommen Selbstständige und kleine Firmen Ersatz: Kundenkonto, Rechnungskopie, Kontoauszug, Eigenbeleg. Schritt für Schritt.</span></a><a href="/startup-test-pages/de/belegbote/fehlende-belege-steuerberater.html">Fehlende Belege beim Steuerberater: Die Monats-Routine, die Nachfragen spart<span>Ihr Steuerbüro fragt jeden Monat nach fehlenden Belegen? Mit dieser Routine sind Belege vollständig, digital und rechtzeitig da. Inklusive Aufbewahrungsfristen.</span></a></div></div>
+</main>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var num=function(v){v=String(v||'').replace(/\./g,'').replace(',','.');var n=parseFloat(v);return isFinite(n)?n:0;};
+var iso=function(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
+var dfmt=function(x){var p=String(x||'').split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:'';};
+function render(){
+  var amt=num($('e_amt').value);
+  $('warn').textContent = amt>250 ? 'Hinweis: Bei höheren Beträgen lieber beim Verkäufer eine Rechnungskopie anfordern. Eigenbelege sind eine Ausnahme und berechtigen in der Regel nicht zum Vorsteuerabzug.' : '';
+  $('doc').innerHTML='<div style="border:1px solid currentColor;border-radius:10px;padding:16px;max-width:620px">'+
+   '<div style="font-size:20px;font-weight:800">Eigenbeleg (Ersatzbeleg)</div>'+
+   '<p>Aussteller: '+esc($('e_me').value||'—')+'</p>'+
+   '<table class="t"><tbody>'+
+   '<tr><td>Datum der Ausgabe</td><td>'+(dfmt($('e_date').value)||'—')+'</td></tr>'+
+   '<tr><td>Betrag (brutto)</td><td>'+(amt?amt.toLocaleString('de-DE',{style:'currency',currency:'EUR'}):'—')+'</td></tr>'+
+   '<tr><td>Zahlungsempfänger</td><td>'+esc($('e_to').value||'—')+'</td></tr>'+
+   '<tr><td>Zahlungsart</td><td>'+esc($('e_pay').value)+'</td></tr>'+
+   '<tr><td>Gegenstand / Zweck</td><td>'+esc($('e_what').value||'—')+'</td></tr>'+
+   '<tr><td>Grund für Eigenbeleg</td><td>'+esc($('e_why').value)+'</td></tr>'+
+   '</tbody></table>'+
+   '<p>Ich bestätige die Richtigkeit der Angaben.</p>'+
+   '<p style="margin-top:28px">Erstellt am '+dfmt(iso(new Date()))+' · Unterschrift: ____________________</p>'+
+   '<p class="small">Erstellt mit dem kostenlosen Eigenbeleg-Generator von BelegBote</p></div>';
+  window.__eb={amt:amt};
+}
+var CH=['Kontoauszüge des Monats heruntergeladen','Jede Abbuchung hat einen Beleg (Rechnung oder Quittung)','Online-Rechnungen aus Portalen geladen (z. B. Telefon, Software, Shops)','Bewirtungsbelege mit Anlass und Teilnehmern ergänzt','Fehlende Rechnungen beim Verkäufer angefragt','Nur wo nichts mehr geht: Eigenbeleg erstellt und unterschrieben','Alles an das Steuerbüro übermittelt (z. B. per Upload)'];
+$('chk').innerHTML=CH.map(function(c,i){return '<label class="consent" style="color:inherit"><input type="checkbox" data-c="'+i+'"> <span>'+c+'</span></label>';}).join('');
+function chk(){var n=document.querySelectorAll('#chk input:checked').length;$('chkOut').textContent=n===CH.length?'Monat vollständig. Stark.':(CH.length-n)+' Punkte offen.';}
+$('chk').addEventListener('change',chk); chk();
+$('eb').addEventListener('input',render); $('eb').addEventListener('change',render);
+$('printBtn').onclick=function(){render();window.print();};
+$('resetBtn').onclick=function(){['e_amt','e_to','e_what'].forEach(function(f){$(f).value='';});render();};
+try{var m=localStorage.getItem('eb-me');if(m)$('e_me').value=m;}catch(e){}
+$('e_me').addEventListener('input',function(){try{localStorage.setItem('eb-me',$('e_me').value);}catch(e){}});
+$('e_date').value=iso(new Date()); render();
+})();
+</script>
+<footer><div class="wrap">
+<div class="row"><a href="/startup-test-pages/de/impressum.html">Impressum</a><a href="/startup-test-pages/de/datenschutz.html">Datenschutz</a><a href="/startup-test-pages/de/belegbote/index.html">BelegBote</a><a href="/startup-test-pages/de/belegbote/eigenbeleg-generator.html">Eigenbeleg-Generator</a></div>
+<div>BelegBote ist ein Arbeitstitel und ein Produkttest von Werkbank, einem kleinen Startup-Studio. Das Produkt ist in Entwicklung; diese Seite ist eine Warteliste, kein Verkaufsangebot. Inhalte dienen der allgemeinen Information und ersetzen keine Rechts-, Steuer- oder Fachberatung.</div>
+</div></footer>
+<script data-goatcounter="https://bkstartups.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
