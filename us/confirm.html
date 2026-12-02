@@ -92,7 +92,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px}
 <p>Please confirm you'd like to get emails about our product. We won't write to you unless you confirm.</p>
 <form id="cf" data-errmail="Please enter a valid email address." data-errnet="That didn't work. Please try again later."><label for="email">Email address</label><input id="email" type="email" autocomplete="email"><p class="err" id="err"></p><button class="btn" type="submit">Yes, confirm</button></form>
 <div class="ok" id="ok"><strong>Thanks, you're confirmed.</strong> We'll be in touch at launch. Reply to any email to unsubscribe.</div>
-<p class="small"><a href="/startup-test-pages/us/privacy-waitlist.html">Privacy</a></p><script>
+<p class="small"><a href="/startup-test-pages/us/privacy-waitlist.html">Privacy</a> · <a href="/startup-test-pages/us/legal.html">Legal</a></p><script>
 (function(){var q=new URLSearchParams(location.search);var e=document.getElementById('email');e.value=q.get('e')||'';
 document.getElementById('cf').addEventListener('submit',function(ev){ev.preventDefault();var err=document.getElementById('err');err.textContent='';
 var email=e.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent=document.getElementById('cf').dataset.errmail;return;}
